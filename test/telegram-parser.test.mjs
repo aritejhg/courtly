@@ -1777,6 +1777,8 @@ test('resolves spaced Zhong Hua Primary shorthand to the verified school hall', 
   for (const [messageId, text] of [
     ['synthetic-zhong-hua-primary-inline', '29 Nov 2026 6-7pm Zhong Hua Primary $10'],
     ['synthetic-zhong-hua-primary-labeled', '29 Nov 2026 7-8pm\nVenue: Zhong Hua Primary\n$10'],
+    ['synthetic-zhong-hua-pri-inline', '29 Nov 2026 8-9pm Zhong Hua Pri $10'],
+    ['synthetic-zhong-hua-pri-labeled', '29 Nov 2026 9-10pm\nVenue: Zhong Hua Pri\n$10'],
   ]) {
     const result = buildListing(
       { messageId, postedAt: '2026-11-28T00:00:00.000Z', text },
