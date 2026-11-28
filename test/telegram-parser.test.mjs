@@ -1767,3 +1767,26 @@ test('prefers the verified Bukit Timah community club for CC labels despite cens
     assert.equal(result.listing.status, 'active', venueText);
   }
 });
+
+test('resolves spaced Zhong Hua Primary shorthand to the verified school hall', async () => {
+  const catalog = [
+    ...JSON.parse(await readFile(new URL('../data/badminton-venues.json', import.meta.url))),
+    ...JSON.parse(await readFile(new URL('../data/venue-overrides.json', import.meta.url))),
+    ...JSON.parse(await readFile(new URL('../data/sportsg-badminton-census.json', import.meta.url))),
+  ];
+  for (const [messageId, text] of [
+    ['synthetic-zhong-hua-primary-inline', '29 Nov 2026 6-7pm Zhong Hua Primary $10'],
+    ['synthetic-zhong-hua-primary-labeled', '29 Nov 2026 7-8pm\nVenue: Zhong Hua Primary\n$10'],
+  ]) {
+    const result = buildListing(
+      { messageId, postedAt: '2026-11-28T00:00:00.000Z', text },
+      catalog,
+      { now: new Date('2026-11-28T00:00:00.000Z') },
+    );
+    assert.equal(result.venueMatch.status, 'deterministic', text);
+    assert.equal(result.listing.venueId, 'active-sg:zhonghua-primary-school-hall', text);
+    assert.equal(result.listing.lat, 1.360203, text);
+    assert.equal(result.listing.lng, 103.8698, text);
+    assert.equal(result.listing.status, 'active', text);
+  }
+});
