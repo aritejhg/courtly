@@ -1744,3 +1744,26 @@ test('prefers an explicit community club over a same-name census court record', 
   assert.equal(postalVenue.status, 'deterministic');
   assert.equal(postalVenue.venue.id, 'sportsg-census:telok-blangah-cc-postal-108943-108943-1-275000-103-808000');
 });
+
+test('prefers the verified Bukit Timah community club for CC labels despite census collisions', async () => {
+  const catalog = [
+    ...JSON.parse(await readFile(new URL('../data/badminton-venues.json', import.meta.url))),
+    ...JSON.parse(await readFile(new URL('../data/venue-overrides.json', import.meta.url))),
+    ...JSON.parse(await readFile(new URL('../data/sportsg-badminton-census.json', import.meta.url))),
+  ];
+  for (const [messageId, venueText] of [
+    ['synthetic-bukit-timah-cc', 'Bukit Timah CC'],
+    ['synthetic-bukit-timah-full-name', 'Bukit Timah Community Club'],
+  ]) {
+    const result = buildListing(
+      { messageId, postedAt: '2026-11-28T00:00:00.000Z', text: `29 Nov 2026 5-6pm ${venueText}` },
+      catalog,
+      { now: new Date('2026-11-28T00:00:00.000Z') },
+    );
+    assert.equal(result.venueMatch.status, 'deterministic', venueText);
+    assert.equal(result.listing.venueId, 'manual:bukit-timah-community-club', venueText);
+    assert.equal(result.listing.lat, 1.340534, venueText);
+    assert.equal(result.listing.lng, 103.771576, venueText);
+    assert.equal(result.listing.status, 'active', venueText);
+  }
+});

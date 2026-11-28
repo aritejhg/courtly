@@ -1,5 +1,17 @@
 [
   {
+    "id": "manual:bukit-timah-community-club",
+    "canonicalName": "Bukit Timah CC",
+    "aliases": ["Bukit Timah CC", "Bukit Timah Community Club"],
+    "source": "OnePA; OneMap",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/bukit-timah-cc",
+    "kind": "community_club",
+    "area": "Bukit Timah",
+    "lat": 1.340534,
+    "lng": 103.771576,
+    "address": "20 Toh Yi Drive, Singapore 596569"
+  },
+  {
     "id": "manual:anchorvale-community-club",
     "canonicalName": "Anchorvale CC",
     "aliases": ["Anchorvale CC", "Anchorvale Community Club"],
