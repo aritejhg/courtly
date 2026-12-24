@@ -386,28 +386,22 @@ async function main() {
     if (actionable.length) await log('repair_queue', { remaining: actionable.length, maxLlmRepairs });
   }
   actionable = (await readJson(ambiguitiesPath, [])).filter((item) => touched.has(String(item.sourceTelegramMessageId)));
-  if (!dryRun && actionable.length) {
-    await log('publish_blocked', {
-      reason: 'unresolved_parser_ambiguities',
-      remaining: actionable.length,
-      messageIds: actionable.slice(0, 25).map((item) => item.sourceTelegramMessageId),
-      retainedPriorFeed: true,
-    });
-    await log('complete', { touched: touchedIds.length, ambiguities: actionable.length, llmCalls, changed: false, built: false, publishBlocked: true });
-    process.exitCode = 2;
-    return;
-  }
-  const changed = forceBuild || beforeState !== await stateHash() || llmCalls > 0;
+  if (actionable.length) await log('listing_quarantined', { count: actionable.length });
+  const receipt = join(workDir, 'published-feed.json');
+  const digest = hash(await readFile(join(root, 'data', 'telegram-listings.json'), 'utf8'));
+  const pending = publish && !dryRun && (await readJson(receipt, {})).digest !== digest;
+  const changed = forceBuild || pending || beforeState !== await stateHash() || llmCalls > 0;
   if (!dryRun && changed) {
     await runStage('build', () => runNpmScript('build'));
     if (publish) {
       await log('feed_publish_start', { target: 'cloudflare-kv' });
       await runStage('feed_publish', () => run(process.execPath, [join(root, 'scripts', 'publish-feed-to-kv.mjs')]), { target: 'cloudflare-kv' });
+      await writeJsonAtomic(receipt, { digest });
       await log('feed_publish_complete', { target: 'cloudflare-kv' });
     }
   }
   await log('complete', { touched: touchedIds.length, ambiguities: actionable.length, llmCalls, changed, built: changed && !dryRun });
-  if (actionable.length && llmRepairEnabled) process.exitCode = 2;
+
 }
 
 try {

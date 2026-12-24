@@ -18,7 +18,7 @@ Each run does the following:
 
 1. Reads new messages, then merges them into `data/telegram-messages.json`.
 2. Audits venue coordinates through OneMap, parses messages into `data/telegram-listings.json`, and repairs persisted listing coordinates.
-3. Blocks publishing if a message touched in this run still has a parser ambiguity. The last published feed stays live.
+3. Quarantines individual ambiguous parts for review. Invalid catalog mappings, malformed input and invalid feeds still block publication. A digest in work/published-feed.json records successful KV writes so failed writes retry even without new posts.
 4. If state changed, builds. If publishing is enabled, writes the feed to KV under `courtly:listings`.
 
 Useful flags: `--dry-run`, `--publish`, `--force-build`, `--no-llm`, `--skip-telegram`.
@@ -151,3 +151,7 @@ Check in a real browser after UI changes. `npm run test:responsive` and `npm run
 - Add a named location with a postal code, select it, reload, and confirm it stays selected.
 - Confirm the Directions link has the selected origin and exact venue coordinates.
 - Edit, delete, and add a location, then confirm the dropdown updates.
+
+### Ingestion health
+
+Run `node scripts/ingestion-health.mjs` from the ingestion directory after a publishing cycle. It exits nonzero after three consecutive failures, after 20 minutes without a successful cycle, or when the feed differs from its KV write receipt. An unchanged successful cycle counts as healthy. Check between cycles to avoid observing a write in progress. Missing receipts or unreadable logs require investigation. The receipt records a successful write, not a live KV readback.

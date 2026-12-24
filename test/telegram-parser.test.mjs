@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { lookupVenue } from '../scripts/lib/telegram-parser.mjs';
 import { readFile } from 'node:fs/promises';
 import {
   buildListing,
@@ -1213,7 +1214,7 @@ test('splits compact community-club suffixes and extracts unknown venues', async
   const message = {
     messageId: '73238',
     postedAt: '2026-09-01T02:00:00.000Z',
-    text: 'Giving / exchange slots:\n\nKaki BukitCC \n8 Sep, 6.30pm-8.30pm \n\nTeck GheeCC \n10 Sep, 4.30pm-6.30pm \n\nWoodlands Galaxy CC \n11 Sep, 4.30pm-6.30pm',
+    text: 'Giving / exchange slots:\n\nKaki BukitCC \n8 Sep, 6.30pm-8.30pm \n\nTeck GheeCC \n10 Sep, 4.30pm-6.30pm \n\nSynthetic Orchard Valley CC \n11 Sep, 4.30pm-6.30pm',
   };
   const productionVenues = JSON.parse(await readFile(new URL('../data/badminton-venues.json', import.meta.url), 'utf8'));
   const overrides = JSON.parse(await readFile(new URL('../data/venue-overrides.json', import.meta.url), 'utf8'));
@@ -1226,7 +1227,7 @@ test('splits compact community-club suffixes and extracts unknown venues', async
     listingIndex: index,
     partCount: parts.length,
   }));
-  assert.deepEqual(listings.map(({ listing }) => listing.facility), ['Kaki Bukit CC', 'Teck Ghee CC', 'Woodlands Galaxy CC']);
+  assert.deepEqual(listings.map(({ listing }) => listing.facility), ['Kaki Bukit CC', 'Teck Ghee CC', 'Synthetic Orchard Valley CC']);
   assert.deepEqual(listings.map(({ venueMatch }) => venueMatch.status), ['deterministic', 'deterministic', 'extracted']);
   assert.deepEqual(listings[0].issues, []);
   assert.deepEqual(listings[1].issues, []);
@@ -1740,7 +1741,7 @@ test('prefers an explicit community club over a same-name census court record', 
   assert.equal(listing.listing.lat, 1.397083297925743);
   assert.equal(listing.listing.lng, 103.8866942404779);
   assert.equal(listing.listing.status, 'active');
-  const postalVenue = matchVenue('Telok Blangah CC (Postal 108943)', catalog);
+  const postalVenue = lookupVenue('Telok Blangah CC (Postal 108943)', catalog);
   assert.equal(postalVenue.status, 'deterministic');
   assert.equal(postalVenue.venue.id, 'sportsg-census:telok-blangah-cc-postal-108943-108943-1-275000-103-808000');
 });

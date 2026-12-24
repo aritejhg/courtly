@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { matchVenue, normalize } from './lib/telegram-parser.mjs';
+import { matchVenue, normalize, requiresCommunityClub } from './lib/telegram-parser.mjs';
 
 const listingsPath = resolve('data/telegram-listings.json');
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -31,6 +31,7 @@ export function repairListings(listings, venues) {
     const venue = match.status === 'deterministic'
       ? match.venue
       : ['unmatched', 'extracted'].includes(listing.venueMatch) ? matchMention(listing.listingText) : null;
+    if (requiresCommunityClub(listing.listingText) && venue?.kind !== 'community_club') return listing;
     if (!venue || !Number.isFinite(venue.lat) || !Number.isFinite(venue.lng)) return listing;
     if (listing.venueMatch === 'deterministic' && listing.venueId && listing.venueId !== venue.id) return listing;
 
