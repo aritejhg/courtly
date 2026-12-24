@@ -1,8 +1,10 @@
+import { partitionListings } from './lib/quarantine.mjs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import {
   buildListing,
   countVenueMentions,
+  requiresCommunityClub,
   isIgnoredSwapMessage,
   isPotentialCourtMessage,
   splitMessageListings,
@@ -75,8 +77,7 @@ function parserFailure(message, details) {
 
 function validateParsedResult({ listing, venueMatch }) {
   const failures = [];
-  const explicitCommunityClub = /\b(?:cc|community\s+(?:club|centre))\b/i.test(listing.listingText || '')
-    && !/\b(?:school|pri(?:mary)?|sec(?:ondary)?|sport(?:s)?\s*hall|sh)\b/i.test(listing.listingText || '');
+  const explicitCommunityClub = requiresCommunityClub(listing.listingText);
   const venue = venueMatch.venue;
   if (venueMatch.status === 'deterministic') {
     if (!venue?.id || listing.venueId !== venue.id) failures.push({ code: 'VENUE_ID_MISMATCH', venueId: listing.venueId, expectedVenueId: venue?.id });
@@ -126,15 +127,8 @@ const parsedResults = listingMessages.flatMap((message) => {
     return { message, ...parsed };
   });
 });
-const results = suppressDuplicateActiveSlotReposts(suppressIncompleteSameSlotReposts(parsedResults));
-
-const validationFailures = results.map(validateParsedResult).filter(Boolean);
-if (validationFailures.length) {
-  throw parserFailure(`Parser validation failed for ${validationFailures.length} listing(s).`, {
-    count: validationFailures.length,
-    failures: validationFailures.slice(0, 25),
-  });
-}
+const { accepted, quarantined } = partitionListings(parsedResults, validateParsedResult, parserFailure);
+const results = suppressDuplicateActiveSlotReposts(suppressIncompleteSameSlotReposts(accepted));
 
 const byMessage = new Map(dedupeListings(previousListings).map((listing) => [listing.sourceMessageId, listing]));
 const currentSourceIds = new Set(results.map(({ listing }) => listing.sourceMessageId));
@@ -154,7 +148,8 @@ for (const { listing } of results) {
 
 const byFingerprint = new Map([...byMessage.values()].map((listing) => [listingDeduplicationKey(listing), listing]));
 const currentUnmatched = [];
-const parserAmbiguities = [];
+const parserAmbiguities = quarantined.map(({ sourceMessageId, sourceTelegramMessageId, failures }) =>
+  ({ sourceMessageId, sourceTelegramMessageId, issues: failures, quarantined: true }));
 let newCount = 0;
 let duplicateCount = 0;
 for (const { listing, venueMatch, issues } of results) {
@@ -167,6 +162,7 @@ for (const { listing, venueMatch, issues } of results) {
       text: listing.listingText,
       rawText: listing.rawText,
       issues,
+      quarantined: true,
     });
   }
   if (venueMatch.status !== 'deterministic') {

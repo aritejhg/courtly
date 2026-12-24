@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { expandedAliases, matchVenue, normalize } from './lib/telegram-parser.mjs';
+import { expandedAliases, lookupVenue, matchVenue, normalize } from './lib/telegram-parser.mjs';
 
 const root = resolve('.');
 const readJson = async (relativePath) => JSON.parse(await readFile(resolve(root, relativePath), 'utf8'));
@@ -45,7 +45,7 @@ if (directCollisions.length) failures.push({ code: 'STRICT_ALIAS_COLLISION', col
 const directAliasFailures = [];
 for (const venue of venues) {
   for (const alias of [venue.canonicalName, ...(venue.aliases || [])]) {
-    const result = matchVenue(alias, venues);
+    const result = lookupVenue(alias, venues);
     if (result.status !== 'deterministic' || result.venue?.canonicalName !== venue.canonicalName) {
       directAliasFailures.push({ alias, expected: venue.canonicalName, status: result.status, actual: result.venue?.canonicalName });
     }

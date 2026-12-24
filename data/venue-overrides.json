@@ -2,35 +2,47 @@
   {
     "id": "onepa:bedok-cc",
     "canonicalName": "Bedok CC",
-    "aliases": ["Bedok CC", "Bedok Community Centre"],
+    "aliases": [
+      "Bedok CC",
+      "Bedok Community Centre"
+    ],
     "source": "OnePA",
     "sourceUrl": "https://www.onepa.gov.sg/cc/bedok-cc",
     "kind": "community_club",
     "area": "Bedok",
     "lat": 1.3243060451,
-    "lng": 103.9358641146
+    "lng": 103.9358641146,
+    "address": "850,New Upper Changi Road,Bedok Community Centre, Singapore 467352"
   },
   {
     "id": "onepa:tampines-changkat-cc",
     "canonicalName": "Tampines Changkat CC",
-    "aliases": ["Tampines Changkat CC", "Tampines Changkat Community Club"],
+    "aliases": [
+      "Tampines Changkat CC",
+      "Tampines Changkat Community Club"
+    ],
     "source": "OnePA",
     "sourceUrl": "https://www.onepa.gov.sg/cc/tampines-changkat-cc",
     "kind": "community_club",
     "area": "Tampines",
     "lat": 1.3458133499,
-    "lng": 103.9476878279
+    "lng": 103.9476878279,
+    "address": "13,TAMPINES STREET 11,#01-01,TAMPINES CHANGKAT CC, Singapore 529453"
   },
   {
     "id": "onepa:eunos-cc",
     "canonicalName": "Eunos Community Club",
-    "aliases": ["Eunos Community Club", "Eunos CC"],
+    "aliases": [
+      "Eunos Community Club",
+      "Eunos CC"
+    ],
     "source": "OnePA",
     "sourceUrl": "https://www.onepa.gov.sg/cc/eunos-cc",
     "kind": "community_club",
     "area": "Eunos",
     "lat": 1.3326773178346423,
-    "lng": 103.91547147109654
+    "lng": 103.91547147109654,
+    "address": "180, BEDOK RESERVOIR ROAD, Singapore 479220"
   },
   {
     "id": "manual:bukit-timah-community-club",
@@ -398,12 +410,13 @@
       "kolam ayer cc",
       "kolam ayer community club"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "sourceUrl": "https://www.onepa.gov.sg/cc/kolam-ayer-cc",
     "kind": "community_club",
     "area": "Kolam Ayer",
-    "lat": 1.32411,
-    "lng": 103.86985
+    "lat": 1.3242118922,
+    "lng": 103.8697334698,
+    "address": "1,GEYLANG BAHRU LANE,#01-01,KOLAM AYER COMMUNITY CLUB, Singapore 339631"
   },
   {
     "id": "onepa:pasir-ris-east-cc",
@@ -429,11 +442,13 @@
       "siglap cc",
       "siglap community club"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Siglap",
-    "lat": 1.313,
-    "lng": 103.927
+    "lat": 1.3173220741,
+    "lng": 103.9467997607,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/siglap-cc",
+    "address": "151,BEDOK SOUTH ROAD,SIGLAP COMMUNITY CLUB, Singapore 460151"
   },
   {
     "id": "onepa:taman-jurong-cc",
@@ -443,11 +458,13 @@
       "taman jurong cc",
       "taman jurong community club"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Jurong West",
-    "lat": 1.334,
-    "lng": 103.721
+    "lat": 1.3352778002,
+    "lng": 103.7217229631,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/taman-jurong-cc",
+    "address": "1,YUNG SHENG ROAD, Singapore 618495"
   },
   {
     "id": "onepa:braddell-heights-cc",
@@ -506,11 +523,13 @@
       "hwi yoh cc",
       "hwi yoh community club"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Hougang",
-    "lat": 1.347,
-    "lng": 103.88
+    "lat": 1.3738060309,
+    "lng": 103.8739802376,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/hwi-yoh-cc",
+    "address": "535,SERANGOON NORTH AVE 4,#01-179, Singapore 550535"
   },
   {
     "id": "onepa:tiong-bahru-cc",
@@ -522,11 +541,13 @@
       "tiong bahru community club",
       "Tiong Barhu CC"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Tiong Bahru",
-    "lat": 1.286,
-    "lng": 103.826
+    "lat": 1.2834698539,
+    "lng": 103.831911815,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tiong-bahru-cc",
+    "address": "67A,EU CHIN ST, Singapore 169715"
   },
   {
     "id": "onepa:tanjong-pagar-cc",
@@ -538,11 +559,13 @@
       "tg pagar cc",
       "Tanjong Parga CC"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Tanjong Pagar",
-    "lat": 1.276,
-    "lng": 103.843
+    "lat": 1.276167,
+    "lng": 103.8415843,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tanjong-pagar-cc",
+    "address": "101,CANTONMENT ROAD,Tanjong Pagar Community Club, Singapore 089774"
   },
   {
     "id": "onepa:jalan-besar-cc",
@@ -569,11 +592,13 @@
       "cairnhill cc",
       "cairnhill community club"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Newton",
-    "lat": 1.307,
-    "lng": 103.839
+    "lat": 1.3103876746,
+    "lng": 103.8388827078,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/cairnhill-cc",
+    "address": "1,ANTHONY ROAD, Singapore 229944"
   },
   {
     "id": "onepa:telok-blangah-cc",
@@ -583,11 +608,13 @@
       "telok blangah cc",
       "telok blangah community club"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Telok Blangah",
-    "lat": 1.273,
-    "lng": 103.811
+    "lat": 1.2747682667,
+    "lng": 103.807694129,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/telok-blangah-cc",
+    "address": "450,TELOK BLANGAH ST 31,#01-01, Singapore 108943"
   },
   {
     "id": "onepa:woodlands-cc",
@@ -598,11 +625,13 @@
       "woodlands community club",
       "woodland cc"
     ],
-    "source": "onePA",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Woodlands",
-    "lat": 1.437,
-    "lng": 103.786
+    "lat": 1.4414879283937096,
+    "lng": 103.78846651193959,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/woodlands-cc",
+    "address": "1 Woodlands St 81, Singapore 738526"
   },
   {
     "id": "onepa:queenstown-cc",
@@ -727,11 +756,13 @@
       "West Coast Community Club",
       "West Coast Community Centre"
     ],
-    "source": "Repeated exact Telegram venue name",
+    "source": "OnePA",
     "kind": "community_club",
     "area": "Clementi",
-    "lat": 1.302645563429425,
-    "lng": 103.7648320714911
+    "lat": 1.3028553277,
+    "lng": 103.7650075939,
+    "sourceUrl": "https://www.onepa.gov.sg/cc/west-coast-cc",
+    "address": "2,CLEMENTI WEST ST 2,#01-05,WEST COAST COMMUNITY CENTRE, Singapore 129605"
   },
   {
     "id": "telegram:hougang-cc",
@@ -1257,5 +1288,645 @@
     "lat": 1.304642569458006,
     "lng": 103.8760996173369,
     "address": "5 Stadium Drive, OCBC Arena, Singapore 397631"
+  },
+  {
+    "id": "onepa:kampong-chai-chee-cc",
+    "canonicalName": "Kampong Chai Chee Community Centre",
+    "aliases": [
+      "Kampong Chai Chee CC",
+      "Kampong Chai Chee Community Club",
+      "Kampong Chai Chee Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/kampong-chai-chee-cc",
+    "kind": "community_club",
+    "area": "Kampong Chai Chee",
+    "lat": 1.3268643855,
+    "lng": 103.9321295159,
+    "address": "11,Bedok North Street 1, Heartbeat@Bedok, Singapore 469662"
+  },
+  {
+    "id": "onepa:boon-lay-cc",
+    "canonicalName": "Boon Lay CC",
+    "aliases": [
+      "Boon Lay CC",
+      "Boon Lay Community Club",
+      "Boon Lay Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/boon-lay-cc",
+    "kind": "community_club",
+    "area": "Boon Lay",
+    "lat": 1.3483232321,
+    "lng": 103.7113801775,
+    "address": "10,BOON LAY PLACE,BOON LAY COMMUNITY CLUB, Singapore 649882"
+  },
+  {
+    "id": "onepa:kim-seng-cc",
+    "canonicalName": "Kim Seng CC",
+    "aliases": [
+      "Kim Seng CC",
+      "Kim Seng Community Club",
+      "Kim Seng Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/kim-seng-cc",
+    "kind": "community_club",
+    "area": "Kim Seng",
+    "lat": 1.2895091974,
+    "lng": 103.8306523075,
+    "address": "570,HAVELOCK ROAD, Singapore 169640"
+  },
+  {
+    "id": "onepa:fuchun-cc",
+    "canonicalName": "Fuchun Community Club",
+    "aliases": [
+      "Fuchun CC",
+      "Fuchun Community Club",
+      "Fuchun Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/fuchun-cc",
+    "kind": "community_club",
+    "area": "Fuchun",
+    "lat": 1.4318164871,
+    "lng": 103.7851624489,
+    "address": "353,Woodlands Avenue 1, #01-753, Woodgrove Community Centre, Singapore 730353"
+  },
+  {
+    "id": "onepa:punggol-west-cc",
+    "canonicalName": "Punggol West CC",
+    "aliases": [
+      "Punggol West CC",
+      "Punggol West Community Club",
+      "Punggol West Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/punggol-west-cc",
+    "kind": "community_club",
+    "area": "Punggol West",
+    "lat": 1.4045340858,
+    "lng": 103.895665532,
+    "address": "259C,Punggol Field,#01-47, Singapore 823259"
+  },
+  {
+    "id": "onepa:tampines-north-cc",
+    "canonicalName": "Tampines North CC",
+    "aliases": [
+      "Tampines North CC",
+      "Tampines North Community Club",
+      "Tampines North Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tampines-north-cc",
+    "kind": "community_club",
+    "area": "Tampines North",
+    "lat": 1.3575530700812812,
+    "lng": 103.94658696567198,
+    "address": "2, TAMPINES STREET 41, Singapore 529204"
+  },
+  {
+    "id": "onepa:mountbatten-cc",
+    "canonicalName": "Mountbatten Community Centre",
+    "aliases": [
+      "Mountbatten CC",
+      "Mountbatten Community Club",
+      "Mountbatten Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/mountbatten-cc",
+    "kind": "community_club",
+    "area": "Mountbatten",
+    "lat": 1.309163524898446,
+    "lng": 103.88700773677107,
+    "address": "87 Jalan Satu, Singapore 390087"
+  },
+  {
+    "id": "onepa:one-punggol-cc",
+    "canonicalName": "One Punggol CC",
+    "aliases": [
+      "One Punggol CC",
+      "One Punggol Community Club",
+      "One Punggol Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/one-punggol-cc",
+    "kind": "community_club",
+    "area": "One Punggol",
+    "lat": 1.4082744497690143,
+    "lng": 103.90504942588835,
+    "address": "1 Punggol Drive #04-05, Singapore 828629"
+  },
+  {
+    "id": "onepa:punggol-cc",
+    "canonicalName": "Punggol Community Club",
+    "aliases": [
+      "Punggol CC",
+      "Punggol Community Club",
+      "Punggol Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/punggol-cc",
+    "kind": "community_club",
+    "area": "Punggol",
+    "lat": 1.3742519153666715,
+    "lng": 103.89204123329175,
+    "address": "3,HOUGANG AVE 6, Singapore 538808"
+  },
+  {
+    "id": "onepa:dover-cc",
+    "canonicalName": "Dover CC",
+    "aliases": [
+      "Dover CC",
+      "Dover Community Club",
+      "Dover Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/dover-cc",
+    "kind": "community_club",
+    "area": "Dover",
+    "lat": 1.3025257469,
+    "lng": 103.7832731668,
+    "address": "1,DOVER ROAD,#01-300, Singapore 130001"
+  },
+  {
+    "id": "onepa:geylang-west-cc",
+    "canonicalName": "Geylang West Community Club",
+    "aliases": [
+      "Geylang West CC",
+      "Geylang West Community Club",
+      "Geylang West Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/geylang-west-cc",
+    "kind": "community_club",
+    "area": "Geylang West",
+    "lat": 1.3157467976,
+    "lng": 103.8725102605,
+    "address": "1205,UPPER BOON KENG ROAD, Singapore 387311"
+  },
+  {
+    "id": "onepa:aljunied-cc",
+    "canonicalName": "Aljunied CC",
+    "aliases": [
+      "Aljunied CC",
+      "Aljunied Community Club",
+      "Aljunied Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/aljunied-cc",
+    "kind": "community_club",
+    "area": "Aljunied",
+    "lat": 1.3548054242,
+    "lng": 103.8896145852,
+    "address": "110,HOUGANG AVE 1,#01-1048, Singapore 530110"
+  },
+  {
+    "id": "onepa:siglap-south-cc",
+    "canonicalName": "Siglap South CC",
+    "aliases": [
+      "Siglap South CC",
+      "Siglap South Community Club",
+      "Siglap South Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/siglap-south-cc",
+    "kind": "community_club",
+    "area": "Siglap South",
+    "lat": 1.3134936139,
+    "lng": 103.9306902027,
+    "address": "6,PALM ROAD, Singapore 456441"
+  },
+  {
+    "id": "onepa:ci-yuan-cc",
+    "canonicalName": "Ci Yuan CC",
+    "aliases": [
+      "Ci Yuan CC",
+      "Ci Yuan Community Club",
+      "Ci Yuan Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/ci-yuan-cc",
+    "kind": "community_club",
+    "area": "Ci Yuan",
+    "lat": 1.3753225377,
+    "lng": 103.88293193,
+    "address": "51,Hougang Avenue 9,#01-01, Singapore 538776"
+  },
+  {
+    "id": "onepa:the-serangoon-cc",
+    "canonicalName": "The Serangoon CC",
+    "aliases": [
+      "The Serangoon CC",
+      "The Serangoon Community Club",
+      "The Serangoon Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/the-serangoon-cc",
+    "kind": "community_club",
+    "area": "The Serangoon",
+    "lat": 1.3699617064,
+    "lng": 103.8741742176,
+    "address": "10,SERANGOON NORTH AVE 2, Singapore 555877"
+  },
+  {
+    "id": "onepa:clementi-cc",
+    "canonicalName": "Clementi CC",
+    "aliases": [
+      "Clementi CC",
+      "Clementi Community Club",
+      "Clementi Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/clementi-cc",
+    "kind": "community_club",
+    "area": "Clementi",
+    "lat": 1.3188151947,
+    "lng": 103.7681536821,
+    "address": "220,Clementi Ave 4, Singapore 129880"
+  },
+  {
+    "id": "onepa:kreta-ayer-cc",
+    "canonicalName": "Kreta Ayer CC",
+    "aliases": [
+      "Kreta Ayer CC",
+      "Kreta Ayer Community Club",
+      "Kreta Ayer Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/kreta-ayer-cc",
+    "kind": "community_club",
+    "area": "Kreta Ayer",
+    "lat": 1.2812078852,
+    "lng": 103.8430205291,
+    "address": "28A,KRETA AYER ROAD, Singapore 088995"
+  },
+  {
+    "id": "onepa:pasir-ris-elias-cc",
+    "canonicalName": "Pasir Ris Elias CC",
+    "aliases": [
+      "Pasir Ris Elias CC",
+      "Pasir Ris Elias Community Club",
+      "Pasir Ris Elias Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/pasir-ris-elias-cc",
+    "kind": "community_club",
+    "area": "Pasir Ris Elias",
+    "lat": 1.3783882427,
+    "lng": 103.9430392228,
+    "address": "93,PASIR RIS DRIVE 3, Singapore 519498"
+  },
+  {
+    "id": "onepa:tampines-east-cc",
+    "canonicalName": "Tampines East CC",
+    "aliases": [
+      "Tampines East CC",
+      "Tampines East Community Club",
+      "Tampines East Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tampines-east-cc",
+    "kind": "community_club",
+    "area": "Tampines East",
+    "lat": 1.3532930611,
+    "lng": 103.9546239078,
+    "address": "10,Tampines Street 23, Singapore 529341"
+  },
+  {
+    "id": "onepa:brickland-cc",
+    "canonicalName": "Brickland CC",
+    "aliases": [
+      "Brickland CC",
+      "Brickland Community Club",
+      "Brickland Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/brickland-cc",
+    "kind": "community_club",
+    "area": "Brickland",
+    "lat": 1.3747340364000948,
+    "lng": 103.74726779995586,
+    "address": "Blk 811A Choa Chu Kang Ave 7 #01-657, Singapore 681811"
+  },
+  {
+    "id": "onepa:tampines-central-cc",
+    "canonicalName": "Tampines Central CC",
+    "aliases": [
+      "Tampines Central CC",
+      "Tampines Central Community Club",
+      "Tampines Central Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tampines-central-cc",
+    "kind": "community_club",
+    "area": "Tampines Central",
+    "lat": 1.3531335742,
+    "lng": 103.9404082138,
+    "address": "1,TAMPINES WALK,#04-04, Singapore 528523"
+  },
+  {
+    "id": "onepa:cheng-san-cc",
+    "canonicalName": "Cheng San CC",
+    "aliases": [
+      "Cheng San CC",
+      "Cheng San Community Club",
+      "Cheng San Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/cheng-san-cc",
+    "kind": "community_club",
+    "area": "Cheng San",
+    "lat": 1.3741783502033291,
+    "lng": 103.84934297387116,
+    "address": "6 Ang Mo Kio Street 53 Singapore 569205"
+  },
+  {
+    "id": "onepa:nee-soon-central-cc",
+    "canonicalName": "Nee Soon Central CC",
+    "aliases": [
+      "Nee Soon Central CC",
+      "Nee Soon Central Community Club",
+      "Nee Soon Central Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/nee-soon-central-cc",
+    "kind": "community_club",
+    "area": "Nee Soon Central",
+    "lat": 1.4278659182,
+    "lng": 103.8361717165,
+    "address": "1,NORTHPOINT DRIVE,#01-201, Singapore 768019"
+  },
+  {
+    "id": "onepa:chong-pang-cc",
+    "canonicalName": "Chong Pang Community Club",
+    "aliases": [
+      "Chong Pang CC",
+      "Chong Pang Community Club",
+      "Chong Pang Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/chong-pang-cc",
+    "kind": "community_club",
+    "area": "Chong Pang",
+    "lat": 1.43352897,
+    "lng": 103.830148771,
+    "address": "126,Yishun St 11,#01-427, Singapore 760126"
+  },
+  {
+    "id": "onepa:the-frontier-cc",
+    "canonicalName": "The Frontier CC",
+    "aliases": [
+      "The Frontier CC",
+      "The Frontier Community Club",
+      "The Frontier Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/the-frontier-cc",
+    "kind": "community_club",
+    "area": "The Frontier",
+    "lat": 1.3405458565,
+    "lng": 103.7045384744,
+    "address": "60,JURONG WEST CENTRAL 3,#01-01, Singapore 648346"
+  },
+  {
+    "id": "onepa:pasir-ris-central-cc",
+    "canonicalName": "Pasir Ris Central CC",
+    "aliases": [
+      "Pasir Ris Central CC",
+      "Pasir Ris Central Community Club",
+      "Pasir Ris Central Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/pasir-ris-central-cc",
+    "kind": "community_club",
+    "area": "Pasir Ris Central",
+    "lat": 1.3783882427,
+    "lng": 103.9430392228,
+    "address": "536, Pasir Ris Drive 1, #01-286, Singapore 510536"
+  },
+  {
+    "id": "onepa:katong-cc",
+    "canonicalName": "Katong CC",
+    "aliases": [
+      "Katong CC",
+      "Katong Community Club",
+      "Katong Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/katong-cc",
+    "kind": "community_club",
+    "area": "Katong",
+    "lat": 1.3004466579,
+    "lng": 103.8848084939,
+    "address": "51 KAMPONG ARANG ROAD, Singapore 438178"
+  },
+  {
+    "id": "onepa:yio-chu-kang-cc",
+    "canonicalName": "Yio Chu Kang Community Club",
+    "aliases": [
+      "Yio Chu Kang CC",
+      "Yio Chu Kang Community Club",
+      "Yio Chu Kang Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/yio-chu-kang-cc",
+    "kind": "community_club",
+    "area": "Yio Chu Kang",
+    "lat": 1.381747198645362,
+    "lng": 103.84142658876048,
+    "address": "50, ANG MO KIO STREET 61, Singapore 569163"
+  },
+  {
+    "id": "onepa:tampines-west-cc",
+    "canonicalName": "Tampines West CC",
+    "aliases": [
+      "Tampines West CC",
+      "Tampines West Community Club",
+      "Tampines West Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tampines-west-cc",
+    "kind": "community_club",
+    "area": "Tampines West",
+    "lat": 1.3489515777,
+    "lng": 103.9356543271,
+    "address": "5,TAMPINES AVENUE 3, Singapore 529705"
+  },
+  {
+    "id": "onepa:punggol-21-cc",
+    "canonicalName": "Punggol 21 CC",
+    "aliases": [
+      "Punggol 21 CC",
+      "Punggol 21 Community Club",
+      "Punggol 21 Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/punggol-21-cc",
+    "kind": "community_club",
+    "area": "Punggol 21",
+    "lat": 1.3934049402,
+    "lng": 103.9139098712,
+    "address": "80,Punggol Field,#01-01,Punggol 21 Community Club, Singapore 828815"
+  },
+  {
+    "id": "onepa:bukit-batok-cc",
+    "canonicalName": "Bukit Batok CC",
+    "aliases": [
+      "Bukit Batok CC",
+      "Bukit Batok Community Club",
+      "Bukit Batok Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/bukit-batok-cc",
+    "kind": "community_club",
+    "area": "Bukit Batok",
+    "lat": 1.3504592976,
+    "lng": 103.7472778694,
+    "address": "119, BUKIT BATOK WEST AVENUE 6, #01-256, Singapore 650119"
+  },
+  {
+    "id": "onepa:changi-cc",
+    "canonicalName": "Changi CC",
+    "aliases": [
+      "Changi CC",
+      "Changi Community Club",
+      "Changi Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/changi-cc",
+    "kind": "community_club",
+    "area": "Changi",
+    "lat": 1.3684683458,
+    "lng": 103.9594140684,
+    "address": "1,PASIR RIS DRIVE 4,#01-08,PASIR RIS EAST COMMUNITY BLDG, Singapore 519457"
+  },
+  {
+    "id": "onepa:woodlands-galaxy-cc",
+    "canonicalName": "Woodlands Galaxy CC",
+    "aliases": [
+      "Woodlands Galaxy CC",
+      "Woodlands Galaxy Community Club",
+      "Woodlands Galaxy Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/woodlands-galaxy-cc",
+    "kind": "community_club",
+    "area": "Woodlands Galaxy",
+    "lat": 1.4387991437,
+    "lng": 103.8025186999,
+    "address": "31,Woodlands Ave 6,#1-1,WOODLANDS GALAXY COMMUNITY CLUB, Singapore 738991"
+  },
+  {
+    "id": "onepa:bishan-cc",
+    "canonicalName": "Bishan CC",
+    "aliases": [
+      "Bishan CC",
+      "Bishan Community Club",
+      "Bishan Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/bishan-cc",
+    "kind": "community_club",
+    "area": "Bishan",
+    "lat": 1.3497687998,
+    "lng": 103.8507501427,
+    "address": "51,BISHAN STREET 13,BISHAN COMMUNITY CLUB, Singapore 579799"
+  },
+  {
+    "id": "onepa:rivervale-cc",
+    "canonicalName": "Rivervale CC",
+    "aliases": [
+      "Rivervale CC",
+      "Rivervale Community Club",
+      "Rivervale Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/rivervale-cc",
+    "kind": "community_club",
+    "area": "Rivervale",
+    "lat": 1.38508806069812,
+    "lng": 103.90242441484428,
+    "address": "2 Rivervale Close,#01-01, Singapore 544583"
+  },
+  {
+    "id": "onepa:bukit-batok-east-cc",
+    "canonicalName": "Bukit Batok East CC",
+    "aliases": [
+      "Bukit Batok East CC",
+      "Bukit Batok East Community Club",
+      "Bukit Batok East Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/bukit-batok-east-cc",
+    "kind": "community_club",
+    "area": "Bukit Batok East",
+    "lat": 1.349472558945213,
+    "lng": 103.75910765905965,
+    "address": "23 Bukit Batok East Avenue 4, Singapore 659841"
+  },
+  {
+    "id": "onepa:nee-soon-link-cc",
+    "canonicalName": "Nee Soon Link CC",
+    "aliases": [
+      "Nee Soon Link CC",
+      "Nee Soon Link Community Club",
+      "Nee Soon Link Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/nee-soon-link-cc",
+    "kind": "community_club",
+    "area": "Nee Soon Link",
+    "lat": 1.4249709985616135,
+    "lng": 103.8466173479781,
+    "address": "413,Yishun Ring Road,#1-1887, Singapore 760413"
+  },
+  {
+    "id": "onepa:leng-kee-cc",
+    "canonicalName": "Leng Kee CC",
+    "aliases": [
+      "Leng Kee CC",
+      "Leng Kee Community Club",
+      "Leng Kee Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/leng-kee-cc",
+    "kind": "community_club",
+    "area": "Leng Kee",
+    "lat": 1.2897299955,
+    "lng": 103.8142991441,
+    "address": "400,LENGKOK BAHRU,#01-03, Singapore 159049"
+  },
+  {
+    "id": "onepa:marsiling-cc",
+    "canonicalName": "Marsiling CC",
+    "aliases": [
+      "Marsiling CC",
+      "Marsiling Community Club",
+      "Marsiling Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/marsiling-cc",
+    "kind": "community_club",
+    "area": "Marsiling",
+    "lat": 1.440017421067836,
+    "lng": 103.77662446555973,
+    "address": "BLK 2 MARSILING DRIVE, #01-45 (Void Deck CC), Singapore 730002"
+  },
+  {
+    "id": "onepa:sengkang-cc",
+    "canonicalName": "Sengkang Community Club",
+    "aliases": [
+      "Sengkang CC",
+      "Sengkang Community Club",
+      "Sengkang Community Centre"
+    ],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/sengkang-cc",
+    "kind": "community_club",
+    "area": "Sengkang",
+    "lat": 1.3927056772,
+    "lng": 103.8940639371,
+    "address": "2,SENGKANG SQUARE,#01-01,SENGKANG COMMUNITY HUB, Singapore 545025"
   }
 ]

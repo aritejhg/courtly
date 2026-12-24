@@ -386,6 +386,22 @@ function provisionalVenue(candidate) {
 }
 
 export function matchVenue(text, venues) {
+  const match = lookupVenue(text, venues);
+  if (match.status === 'deterministic' && match.venue.kind !== 'community_club'
+    && requiresCommunityClub(text)) {
+    return { status: 'ambiguous', venue: null, candidates: [match.venue.canonicalName],
+      reason: 'Community club identity requires verification' };
+  }
+  return match;
+}
+
+export function requiresCommunityClub(text) {
+  return /\b(?:cc|community\s+(?:club|centre))\b/i.test(text)
+    && !/\b(?:school|pri(?:mary)?|sec(?:ondary)?|sport(?:s)?\s*hall|sh)\b/i.test(text);
+}
+
+// Catalog verification also checks raw census aliases, including historical sites.
+export function lookupVenue(text, venues) {
   const normalizedText = normalize(String(text || ''));
   const explicitlyCommunityClub = /\b(?:cc|community\s+(?:club|centre))\b/i.test(normalizedText)
     && !/\b(?:school|pri(?:mary)?|sec(?:ondary)?|sport(?:s)?\s*hall|sh)\b/i.test(normalizedText);
