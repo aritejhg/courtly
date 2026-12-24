@@ -1,5 +1,38 @@
 [
   {
+    "id": "onepa:bedok-cc",
+    "canonicalName": "Bedok CC",
+    "aliases": ["Bedok CC", "Bedok Community Centre"],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/bedok-cc",
+    "kind": "community_club",
+    "area": "Bedok",
+    "lat": 1.3243060451,
+    "lng": 103.9358641146
+  },
+  {
+    "id": "onepa:tampines-changkat-cc",
+    "canonicalName": "Tampines Changkat CC",
+    "aliases": ["Tampines Changkat CC", "Tampines Changkat Community Club"],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/tampines-changkat-cc",
+    "kind": "community_club",
+    "area": "Tampines",
+    "lat": 1.3458133499,
+    "lng": 103.9476878279
+  },
+  {
+    "id": "onepa:eunos-cc",
+    "canonicalName": "Eunos Community Club",
+    "aliases": ["Eunos Community Club", "Eunos CC"],
+    "source": "OnePA",
+    "sourceUrl": "https://www.onepa.gov.sg/cc/eunos-cc",
+    "kind": "community_club",
+    "area": "Eunos",
+    "lat": 1.3326773178346423,
+    "lng": 103.91547147109654
+  },
+  {
     "id": "manual:bukit-timah-community-club",
     "canonicalName": "Bukit Timah CC",
     "aliases": ["Bukit Timah CC", "Bukit Timah Community Club"],
