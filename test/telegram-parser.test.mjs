@@ -1745,6 +1745,26 @@ test('prefers an explicit community club over a same-name census court record', 
   assert.equal(postalVenue.venue.id, 'sportsg-census:telok-blangah-cc-postal-108943-108943-1-275000-103-808000');
 });
 
+test('club names resolve to OnePA destinations even with exact census court aliases', async () => {
+  const catalog = [
+    ...JSON.parse(await readFile(new URL('../data/venue-overrides.json', import.meta.url))),
+    ...JSON.parse(await readFile(new URL('../data/sportsg-badminton-census.json', import.meta.url))),
+  ];
+  for (const [name, id] of [
+    ['Bedok CC', 'onepa:bedok-cc'],
+    ['Tampines Changkat CC', 'onepa:tampines-changkat-cc'],
+    ['Eunos Community Club', 'onepa:eunos-cc'],
+  ]) {
+    for (const text of [`12 Jan 2027 7-8pm ${name}`, `Venue: ${name}\n12 Jan 2027 7-8pm`]) {
+      const result = buildListing({ messageId: 'synthetic-club', postedAt: '2027-01-10T00:00:00Z', text }, catalog,
+        { now: new Date('2027-01-10T00:00:00Z') });
+      assert.equal(result.listing.venueId, id, text);
+      assert.equal(result.venueMatch.venue.kind, 'community_club');
+      assert.equal(result.listing.status, 'active');
+    }
+  }
+});
+
 test('prefers the verified Bukit Timah community club for CC labels despite census collisions', async () => {
   const catalog = [
     ...JSON.parse(await readFile(new URL('../data/badminton-venues.json', import.meta.url))),
