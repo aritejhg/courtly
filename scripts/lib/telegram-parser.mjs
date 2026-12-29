@@ -612,7 +612,7 @@ export function parseDate(text, postedAt) {
     });
     return !overlapsTimeRange || hasExplicitClockRangeElsewhere;
   });
-  const dayFirst = text.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*-?\s*(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/i);
+  const dayFirst = text.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|of\b)?\s*(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/i);
   const monthFirst = text.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?\b/i);
   const named = dayFirst || (monthFirst && [monthFirst[0], monthFirst[2], monthFirst[1]]);
   const weekdayMatch = text.match(/\b(mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b/i);
@@ -801,7 +801,7 @@ function availabilitySection(text) {
 
 export function isIgnoredSwapMessage(text) {
   const value = String(text || '');
-  const hasSwapIntent = /\b(?:swap(?:ping)?|exchange)\b/i.test(value)
+  const hasSwapIntent = /\b(?:sw[ao]p(?:ping)?|exchange)\b/i.test(value)
     || /\bi\s+have\b[\s\S]*\bi\s+(?:need|want)\b/i.test(value);
   const hasReleaseIntent = /\b(?:let(?:ting)?\s+go|releas(?:e|ing)|available\s+courts?|take\s+over|at\s+(?:cost|original\s+price))\b/i.test(value);
   return hasSwapIntent && !hasReleaseIntent;
@@ -831,15 +831,37 @@ export function isPotentialCourtMessage(text, venues) {
   return (hasVenue || hasIntent) && hasTime && (hasDate || hasIntent);
 }
 
+function listingLines(text, venues) {
+  const lines = [];
+  for (const line of availabilitySection(text).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)) {
+    const combined = lines.at(-1) + ' ' + line;
+    const shared = lines.length && /^\(.+\)$/.test(line) && venues.find((venue) =>
+      venue.aliases?.some((alias) => normalize(alias) === normalize(combined)));
+    if (shared) lines[lines.length - 1] = shared.canonicalName;
+    else lines.push(line);
+  }
+  return lines;
+}
+
 export function countVenueMentions(text, venues) {
-  return availabilitySection(text).split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+  return listingLines(text, venues)
     .filter((line) => Boolean(venueOnLine(line, venues))).length;
 }
 
 export function splitMessageListings(message, venues) {
   if (Array.isArray(message.listings) && message.listings.length) return message.listings.map((part) => ({ text: String(part.text || '').trim() })).filter((part) => part.text);
   const text = availabilitySection(message.text);
-  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const lines = listingLines(text, venues);
+  const rows = [];
+  let heading;
+  for (const line of lines) {
+    if (isDateLine(line) && !hasExplicitTime(timeSearchText(line)) && !venueOnLine(line, venues)) heading = line;
+    else if (heading && /^[?*-]\s+/.test(line) && line.includes('|') && hasExplicitTime(timeSearchText(line))) {
+      rows.push({ text: heading + '\n' + line });
+    }
+  }
+  if (rows.length && rows.length === lines.filter((line) => hasExplicitTime(timeSearchText(line))).length
+    && rows.length === countVenueMentions(text, venues)) return rows;
   const timeIndexes = lines.flatMap((line, index) => hasExplicitTime(timeSearchText(line)) ? [index] : []);
   const venueIndexes = lines.flatMap((line, index) => venueOnLine(line, venues) ? [index] : []);
   if (timeIndexes.length > venueIndexes.length && timeIndexes.length > 1) {
@@ -893,7 +915,7 @@ export function splitMessageListings(message, venues) {
       return { text: selected.join('\n') };
     });
   }
-  if (venueIndexes.length <= 1) return [{ text }];
+  if (venueIndexes.length <= 1) return [{ text: lines.length < text.split(/\r?\n/).filter((line) => line.trim()).length ? lines.join('\n') : text }];
   const nearest = (anchor, start, end, predicate) => {
     const indexes = [];
     for (let index = start; index <= end; index += 1) if (predicate(lines[index])) indexes.push(index);
