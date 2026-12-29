@@ -856,7 +856,7 @@ export function splitMessageListings(message, venues) {
   let heading;
   for (const line of lines) {
     if (isDateLine(line) && !hasExplicitTime(timeSearchText(line)) && !venueOnLine(line, venues)) heading = line;
-    else if (heading && /^[?*-]\s+/.test(line) && line.includes('|') && hasExplicitTime(timeSearchText(line))) {
+    else if (heading && /^[\u2022*-]\s+/.test(line) && line.includes('|') && hasExplicitTime(timeSearchText(line))) {
       rows.push({ text: heading + '\n' + line });
     }
   }
