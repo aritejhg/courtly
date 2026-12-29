@@ -1823,7 +1823,7 @@ test('keeps dated bullet groups and shared facility labels intact', async () => 
     return splitMessageListings(message, catalog).map(({ text: listingText }) =>
       buildListing(message, catalog, { listingText, now: new Date(postedAt) }).listing);
   };
-  const rows = parse('Sat 2 Jan\n? Bedok CC | 6:30-7:30pm | $8\nSun 3 Jan\n? Eunos CC | 7:30-8:30pm | $9\n? Bedok CC | 8:30-9:30pm | $10');
+  const rows = parse('Courts available\nSat 2 Jan\n\u2022 Bedok CC | 6:30-7:30pm | $8\nSun 3 Jan\n\u2022 Eunos CC | 7:30-8:30pm | $9\n\u2022 Bedok CC | 8:30-9:30pm | $10');
   assert.deepEqual(rows.map((r) => r.playAt.slice(0, 16)), ['2027-01-02T10:30', '2027-01-03T11:30', '2027-01-03T12:30']);
   assert.deepEqual(rows.map((r) => r.price), [8, 9, 10]);
   for (const [label, facility] of [
