@@ -1813,3 +1813,29 @@ test('resolves spaced Zhong Hua Primary shorthand to the verified school hall', 
     assert.equal(result.listing.status, 'active', text);
   }
 });
+
+test('keeps dated bullet groups and shared facility labels intact', async () => {
+  const catalog = (await Promise.all(['badminton-venues', 'venue-overrides', 'sportsg-badminton-census']
+    .map(async (name) => JSON.parse(await readFile(new URL('../data/' + name + '.json', import.meta.url)))))).flat();
+  const postedAt = '2027-01-01T00:00:00Z';
+  const parse = (text) => {
+    const message = { messageId: 'synthetic-groups', postedAt, text };
+    return splitMessageListings(message, catalog).map(({ text: listingText }) =>
+      buildListing(message, catalog, { listingText, now: new Date(postedAt) }).listing);
+  };
+  const rows = parse('Sat 2 Jan\n? Bedok CC | 6:30-7:30pm | $8\nSun 3 Jan\n? Eunos CC | 7:30-8:30pm | $9\n? Bedok CC | 8:30-9:30pm | $10');
+  assert.deepEqual(rows.map((r) => r.playAt.slice(0, 16)), ['2027-01-02T10:30', '2027-01-03T11:30', '2027-01-03T12:30']);
+  assert.deepEqual(rows.map((r) => r.price), [8, 9, 10]);
+  for (const [label, facility] of [
+    ['Farrer Park Primary School\n(Pek Kio CC)', 'Farrer Park Primary School Hall'],
+    ['Geyland Serai CC', 'Geylang Serai CC'],
+    ['Spottiswoode Park (080108)', 'Spottiswoode Park (080108)'],
+    ['Hougang Sports Complex', 'Hougang Sport Hall'],
+  ]) {
+    const parts = parse('Date: 5th of January\n' + label + '\n6pm-8pm\n$11');
+    assert.deepEqual(parts.map((r) => [r.facility, r.status]), [[facility, 'active']], label);
+  }
+  assert.notEqual(matchVenue('Spottiswoode Park (080104)', catalog).venue?.canonicalName, 'Spottiswoode Park (080108)');
+  assert.ok(isIgnoredSwapMessage('Looking for swop. I have 6pm, need 8pm at Bedok CC'));
+  assert.ok(!isIgnoredSwapMessage('Letting go at cost, swop preferred'));
+});
