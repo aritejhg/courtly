@@ -6,11 +6,24 @@ import path from 'node:path';
 import { assertNotSampleFeed, initializeSampleData, SAMPLE_SOURCE_URL } from '../scripts/lib/sample-data.mjs';
 import { assertPublishableFeed } from '../lib/listing-feed-validation.mjs';
 
-const checkedIn = async (name) => JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), 'utf8'));
-const sampleMessages = await checkedIn('telegram-messages.json');
-const sampleListings = await checkedIn('telegram-listings.json');
 const sample = (id) => ({ messageId: id, id, sourceUrl: SAMPLE_SOURCE_URL });
 const live = (id) => ({ messageId: id, id, sourceUrl: 'https://t.me/+invented-live' });
+const sampleMessages = Array.from({ length: 12 }, (_, index) => sample(String(1001 + index)));
+const sampleListings = [
+  'tg-1001-queenstown-cc',
+  'tg-1002-delta-sport-hall',
+  'tg-1003-geylang-serai-cc',
+  'tg-1004-kff-guillemard',
+  'tg-1005-1-yishun-sport-hall',
+  'tg-1005-2-clementi-sport-hall',
+  'tg-1006-kampong-glam-cc',
+  'tg-1007-bukit-panjang-government-high-school-hall',
+  'tg-1008-heartbeat-bedok-activesg-sport-hall',
+  'tg-1009-henderson-cc',
+  'tg-1010-unmatched',
+  'tg-1011-potong-pasir-cc',
+  'tg-1012-sengkang-sport-hall',
+].map(sample);
 
 async function withFiles(messages, listings, run) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'courtly-init-'));
